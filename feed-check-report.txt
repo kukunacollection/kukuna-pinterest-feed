@@ -1,0 +1,30 @@
+Kukuna Collection Pinterest feed check, generated 2026-12-10 15:58 HST (box clock)
+Products: 62
+Variant rows: 273
+Unique ids: 273
+Main images (image_link), unique: 62
+Extra images (additional_image_link): 248 product/image pairs across products, 248 unique URLs
+Extra images per product: min 4, max 4 (Pinterest limit 10; cap set to 4)
+Rows with more than 10 additional images: 0
+Rows where an additional image repeats the main image or another additional image: 0
+Rows with a comma inside an image URL: 0
+
+Title fixes (feed only; live Squarespace titles and URLs unchanged):
+  Haleakala Drive  ->  Haleakalā Drive
+  Haleakala Views  ->  Haleakalā Views
+  Hawaii Beach  ->  Hawaiʻi Beach
+  Iao River  ->  ʻĪao River
+  Iao Valley Needle  ->  ʻĪao Valley Needle
+  Kaanapali Rainbow  ->  Kāʻanapali Rainbow
+  Maui Hawaii Beach Print  ->  Maui Hawaiʻi Beach Print
+  Napili Bay  ->  Nāpili Bay
+  Red Hibicus Pair  ->  Red Hibiscus Pair
+
+Product links: 62 checked, 62 returned 200, 0 non-200
+Main image URLs: 62 checked, 62 returned 200, 0 non-200
+Additional image URLs: 248 checked, 248 returned 200, 0 non-200
+All URLs checked: 372
+Non-200: 0
+Non-https URLs: 0
+Descriptions over 500 chars: 0
+Titles over 150 chars: 0

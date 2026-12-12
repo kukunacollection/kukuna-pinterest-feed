@@ -1,0 +1,40 @@
+# Rebuilds pinterest-feed.csv from the live Kukuna Squarespace store every day and commits it.
+# Uses only the built-in GITHUB_TOKEN (public store data, no secrets needed).
+name: Rebuild Pinterest feed
+on:
+  schedule:
+    - cron: "17 9 * * *"     # 09:17 UTC daily = 11:17 PM Hawaii time, before Pinterest's daily fetch
+  workflow_dispatch: {}        # lets you run it by hand from the Actions tab
+permissions:
+  contents: write
+concurrency:
+  group: rebuild-feed
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild feed and check every product link and image URL
+        run: python build_feed.py
+      - name: Safety check, keep yesterday's feed if today's looks broken
+        run: |
+          rows=$(($(wc -l < pinterest-feed.csv) - 1))
+          if [ "$rows" -lt 50 ]; then
+            echo "Only $rows rows; restoring previous feed."
+            git checkout -- pinterest-feed.csv feed-check-report.txt || true
+          fi
+          if grep -qE "^Non-200: [1-9]" feed-check-report.txt; then
+            echo "::warning::Some links or images did not return 200; see feed-check-report.txt"
+          fi
+      - name: Commit if changed (also updates last-run.txt so GitHub doesn't pause the schedule after 60 idle days)
+        run: |
+          date -u +"last run %Y-%m-%d" > last-run.txt
+          git config user.name "kukuna-feed-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh Pinterest feed"
+          git push
