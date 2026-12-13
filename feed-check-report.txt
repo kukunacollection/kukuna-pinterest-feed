@@ -1,4 +1,4 @@
-Kukuna Collection Pinterest feed check, generated 2026-12-12 23:39 HST (box clock)
+Kukuna Collection Pinterest feed check, generated 2026-12-13 10:47 HST (box clock)
 Products: 62
 Variant rows: 273
 Unique ids: 273
@@ -18,7 +18,6 @@ Title fixes (feed only; live Squarespace titles and URLs unchanged):
   Kaanapali Rainbow  ->  Kāʻanapali Rainbow
   Maui Hawaii Beach Print  ->  Maui Hawaiʻi Beach Print
   Napili Bay  ->  Nāpili Bay
-  Red Hibicus Pair  ->  Red Hibiscus Pair
 
 Product links: 62 checked, 62 returned 200, 0 non-200
 Main image URLs: 62 checked, 62 returned 200, 0 non-200
